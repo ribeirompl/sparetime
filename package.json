@@ -24,8 +24,8 @@
     "date-fns": "^4.1.0",
     "dexie": "^4.2.1",
     "pinia": "^3.0.4",
-    "vue": "^3.5.25",
-    "vue-router": "^4.6.4"
+    "vue": "^3.5.27",
+    "vue-router": "^5.0.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
