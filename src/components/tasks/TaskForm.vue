@@ -248,7 +248,7 @@ function handleCancel() {
   >
     <div
       data-testid="task-form"
-      class="bg-white w-full max-w-lg max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-2xl shadow-xl"
+      class="bg-white w-full max-w-lg max-h-[90vh] max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-2xl shadow-xl"
     >
       <!-- Header (fixed) -->
       <div class="flex-shrink-0 border-b px-4 py-3 flex items-center justify-between bg-white rounded-t-2xl sm:rounded-t-2xl">
@@ -266,7 +266,7 @@ function handleCancel() {
       </div>
 
       <!-- Scrollable Content -->
-      <div class="flex-1 overflow-y-auto overscroll-contain">
+      <div class="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
         <form id="task-form" class="p-4 space-y-4" @submit.prevent="handleSubmit">
           <!-- Error message -->
           <div
@@ -337,7 +337,7 @@ function handleCancel() {
                   min="1"
                   max="480"
                   required
-                  class="touch-target w-12 rounded-l-md border-0 text-center text-sm focus:ring-2 focus:ring-inset focus:ring-primary-500 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  class="touch-target w-12 rounded-l-md border-0 text-center text-base focus:ring-2 focus:ring-inset focus:ring-primary-500 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <input
                   v-else
@@ -348,7 +348,7 @@ function handleCancel() {
                   min="1"
                   max="480"
                   required
-                  class="touch-target w-12 rounded-l-md border-0 text-center text-sm focus:ring-2 focus:ring-inset focus:ring-primary-500 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  class="touch-target w-12 rounded-l-md border-0 text-center text-base focus:ring-2 focus:ring-inset focus:ring-primary-500 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <span class="pr-2 text-sm text-gray-500 bg-white rounded-r-md">m</span>
               </div>
@@ -429,7 +429,7 @@ function handleCancel() {
                 :key="opt.value"
                 type="button"
                 data-testid="task-effort-select"
-                class="touch-target flex-1 px-2 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
+                class="touch-target flex-1 min-w-0 px-1 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
                 :class="effortLevel === opt.value
                   ? 'bg-primary-600 text-white shadow-sm'
                   : 'bg-transparent text-gray-600 hover:bg-white'"
@@ -437,7 +437,7 @@ function handleCancel() {
                 @click="effortLevel = opt.value"
               >
                 <span>{{ opt.icon }}</span>
-                <span>{{ opt.label }}</span>
+                <span class="whitespace-nowrap">{{ opt.label }}</span>
               </button>
             </div>
           </div>
@@ -451,7 +451,7 @@ function handleCancel() {
                 :key="opt.value"
                 type="button"
                 data-testid="task-location-select"
-                class="touch-target flex-1 px-2 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
+                class="touch-target flex-1 min-w-0 px-1 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
                 :class="location === opt.value
                   ? 'bg-primary-600 text-white shadow-sm'
                   : 'bg-transparent text-gray-600 hover:bg-white'"
@@ -459,7 +459,7 @@ function handleCancel() {
                 @click="location = opt.value"
               >
                 <span>{{ opt.icon }}</span>
-                <span>{{ opt.label }}</span>
+                <span class="whitespace-nowrap">{{ opt.label }}</span>
               </button>
             </div>
           </div>
@@ -473,7 +473,7 @@ function handleCancel() {
                 :key="opt.value"
                 type="button"
                 data-testid="priority-select"
-                class="touch-target flex-1 px-2 py-1.5 rounded-md text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
+                class="touch-target flex-1 min-w-0 px-1 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer flex items-center justify-center gap-1"
                 :class="priority === opt.value
                   ? 'bg-primary-600 text-white shadow-sm'
                   : 'bg-transparent text-gray-600 hover:bg-white'"
@@ -481,7 +481,7 @@ function handleCancel() {
                 @click="priority = opt.value"
               >
                 <span>{{ opt.icon }}</span>
-                <span>{{ opt.label }}</span>
+                <span class="whitespace-nowrap">{{ opt.label }}</span>
               </button>
             </div>
           </div>
@@ -578,7 +578,7 @@ function handleCancel() {
       </div>
 
       <!-- Sticky Footer (always visible) -->
-      <div class="sticky bottom-0 flex-shrink-0 border-t bg-white px-4 py-3 flex gap-3 rounded-b-2xl sm:rounded-b-2xl z-10">
+      <div class="sticky bottom-0 flex-shrink-0 border-t bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] flex gap-3 rounded-b-2xl sm:rounded-b-2xl z-10">
         <button
           type="button"
           class="touch-target flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 cursor-pointer transition-colors"

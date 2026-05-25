@@ -99,7 +99,7 @@ function selectLocation(loc: Location | null) {
             type="number"
             min="1"
             max="480"
-            class="touch-target block w-14 rounded-l-md border-0 text-center text-sm focus:ring-2 focus:ring-inset focus:ring-primary-500 py-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            class="touch-target block w-14 rounded-l-md border-0 text-center text-base focus:ring-2 focus:ring-inset focus:ring-primary-500 py-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             :class="{ 'ring-2 ring-red-500': timeError }"
             :aria-invalid="!!timeError"
             :aria-describedby="timeError ? 'time-error' : undefined"
